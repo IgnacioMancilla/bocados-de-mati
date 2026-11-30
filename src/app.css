@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Pacifico', cursive;
+  --font-body: 'Nunito', sans-serif;
+
+  --color-mati-brown: #5c2d0e;
+  --color-mati-caramel: #c47f3a;
+  --color-mati-cream: #fff8f0;
+  --color-mati-pink: #f9d8d8;
+  --color-mati-rose: #e8697a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #fff8f0;
+  margin: 0;
+}
+
+.font-display {
+  font-family: 'Pacifico', cursive;
+}
+
+/* Floating bubbles animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+}
+
+@keyframes pulse-fb {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(24, 119, 242, 0); }
+}
+
+.bubble-whatsapp {
+  animation: float 3s ease-in-out infinite, pulse-soft 2s ease-in-out infinite;
+}
+
+.bubble-facebook {
+  animation: float 3s ease-in-out infinite 0.5s, pulse-fb 2s ease-in-out infinite 0.5s;
+}
+
+/* Card hover */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(92, 45, 14, 0.15);
+}
+
+/* Hero wave */
+.hero-wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+}
