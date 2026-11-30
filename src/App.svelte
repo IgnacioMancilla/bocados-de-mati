@@ -1,19 +1,101 @@
 <script>
+  import Muffin from './Muffin.svelte';
+
   const sabores = [
-    { nombre: "Chocolate", emoji: "🍫", color: "from-amber-900 to-amber-700" },
-    { nombre: "Con Oreo", emoji: "🍪", color: "from-gray-800 to-gray-600" },
+    {
+      nombre: "Chocolate",
+      topColor: "#3b1a08", topColor2: "#7b3a10",
+      chips: false, swirl: false,
+      toppings: [
+        {cx:45,cy:38,r:4,fill:"#1a0a04",shine:true},
+        {cx:58,cy:32,r:3.5,fill:"#1a0a04",shine:true},
+        {cx:38,cy:50,r:3,fill:"#1a0a04",shine:true},
+      ]
+    },
+    {
+      nombre: "Con Oreo",
+      topColor: "#f5e6c8", topColor2: "#fffde7",
+      chips: false, swirl: false,
+      toppings: [
+        {cx:40,cy:36,r:5.5,fill:"#1a1a1a",shine:false},
+        {cx:55,cy:44,r:5,fill:"#1a1a1a",shine:false},
+        {cx:46,cy:52,r:4.5,fill:"#1a1a1a",shine:false},
+      ]
+    },
     {
       nombre: "Vainilla con chips",
-      emoji: "🧁",
-      color: "from-yellow-400 to-yellow-200",
+      topColor: "#c8a84b", topColor2: "#f5e6a0",
+      chips: true, swirl: false,
+      toppings: []
     },
-    { nombre: "Marmolado", emoji: "🍰", color: "from-amber-700 to-yellow-300" },
-    { nombre: "Frutilla", emoji: "🍓", color: "from-red-500 to-pink-300" },
-    { nombre: "Frambuesa", emoji: "🍒", color: "from-rose-600 to-rose-300" },
-    { nombre: "Arándano", emoji: "🫐", color: "from-indigo-600 to-purple-400" },
-    { nombre: "Plátano", emoji: "🍌", color: "from-yellow-500 to-yellow-200" },
-    { nombre: "Naranja", emoji: "🍊", color: "from-orange-500 to-orange-200" },
-    { nombre: "Limón", emoji: "🍋", color: "from-lime-500 to-yellow-200" },
+    {
+      nombre: "Marmolado",
+      topColor: "#c8a26a", topColor2: "#f5e6c8",
+      chips: false, swirl: true,
+      toppings: []
+    },
+    {
+      nombre: "Frutilla",
+      topColor: "#c0304a", topColor2: "#f4829a",
+      chips: false, swirl: false,
+      toppings: [
+        {cx:42,cy:35,r:5,fill:"#e8192c",shine:true},
+        {cx:57,cy:42,r:4.5,fill:"#e8192c",shine:true},
+        {cx:38,cy:50,r:4,fill:"#e8192c",shine:true},
+      ]
+    },
+    {
+      nombre: "Frambuesa",
+      topColor: "#a01040", topColor2: "#e84080",
+      chips: false, swirl: false,
+      toppings: [
+        {cx:44,cy:34,r:4.5,fill:"#cc1055",shine:true},
+        {cx:58,cy:40,r:4,fill:"#cc1055",shine:true},
+        {cx:38,cy:48,r:3.5,fill:"#cc1055",shine:true},
+        {cx:56,cy:52,r:3,fill:"#cc1055",shine:true},
+      ]
+    },
+    {
+      nombre: "Arándano",
+      topColor: "#3730a3", topColor2: "#7c3aed",
+      chips: false, swirl: false,
+      toppings: [
+        {cx:43,cy:36,r:4.5,fill:"#1e1b4b",shine:true},
+        {cx:57,cy:42,r:5,fill:"#1e1b4b",shine:true},
+        {cx:38,cy:50,r:4,fill:"#312e81",shine:true},
+        {cx:58,cy:53,r:3.5,fill:"#1e1b4b",shine:true},
+      ]
+    },
+    {
+      nombre: "Plátano",
+      topColor: "#b5860a", topColor2: "#fde047",
+      chips: false, swirl: false,
+      toppings: [
+        {cx:50,cy:38,r:7,fill:"#facc15",shine:true},
+        {cx:38,cy:50,r:5.5,fill:"#facc15",shine:true},
+        {cx:62,cy:48,r:5,fill:"#facc15",shine:true},
+      ]
+    },
+    {
+      nombre: "Naranja",
+      topColor: "#c05010", topColor2: "#fb923c",
+      chips: false, swirl: false,
+      toppings: [
+        {cx:44,cy:35,r:5,fill:"#f97316",shine:true},
+        {cx:58,cy:42,r:4.5,fill:"#f97316",shine:true},
+        {cx:40,cy:50,r:4,fill:"#ea580c",shine:true},
+      ]
+    },
+    {
+      nombre: "Limón",
+      topColor: "#4d7c0f", topColor2: "#bef264",
+      chips: false, swirl: false,
+      toppings: [
+        {cx:45,cy:36,r:5,fill:"#facc15",shine:true},
+        {cx:59,cy:43,r:4.5,fill:"#facc15",shine:true},
+        {cx:38,cy:50,r:4,fill:"#eab308",shine:true},
+      ]
+    },
   ];
 
   const galeria = [
@@ -150,7 +232,7 @@
 <!-- ===================== PRODUCTOS ===================== -->
 <section id="productos" class="py-16 px-4" style="background: #fff8f0;">
   <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-12">
+    <div class="text-center mb-10">
       <h2 class="font-display text-3xl md:text-5xl text-amber-900 mb-3">
         Nuestros Sabores
       </h2>
@@ -160,47 +242,49 @@
       <div class="w-24 h-1 bg-amber-400 rounded-full mx-auto mt-4"></div>
     </div>
 
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-      {#each sabores as s}
-        <div
-          class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-amber-100 cursor-pointer"
-          role="button"
-          tabindex="0"
-          onclick={abrirWhatsapp}
-          onkeydown={(e) => e.key === "Enter" && abrirWhatsapp()}
-        >
-          <div
-            class="h-24 bg-gradient-to-br {s.color} flex items-center justify-center text-5xl"
-          >
-            {s.emoji}
-          </div>
-          <div class="p-3 text-center">
-            <p class="font-bold text-amber-900 text-sm leading-tight">
-              {s.nombre}
-            </p>
-            <p class="text-xs text-amber-600 mt-1">$5.000</p>
-          </div>
-        </div>
-      {/each}
-    </div>
+    <!-- Foto real del flyer con todos los budines -->
+    <div class="flex flex-col lg:flex-row gap-10 items-center">
 
-    <div class="mt-10 text-center">
-      <div
-        class="inline-flex items-center gap-3 bg-amber-100 border border-amber-300 rounded-2xl px-6 py-4"
-      >
-        <span class="text-2xl">📋</span>
-        <div class="text-left">
-          <p class="font-bold text-amber-900">Productos a pedido</p>
-          <p class="text-amber-700 text-sm">
-            Escríbenos y coordinamos tu pedido 🍰
-          </p>
+      <!-- Imagen real de los budines -->
+      <div class="flex-1 flex justify-center">
+        <div class="relative w-full max-w-md">
+          <img
+            src="/images/flyer.jpg"
+            alt="Los 10 sabores de budines artesanales de Bocados de Mati"
+            class="w-full rounded-3xl shadow-2xl object-cover"
+          />
         </div>
-        <button
-          onclick={abrirWhatsapp}
-          class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-5 rounded-full text-sm transition-all hover:scale-105 ml-2"
-        >
-          Pedir
-        </button>
+      </div>
+
+      <!-- Lista de sabores -->
+      <div class="flex-1">
+        <p class="text-amber-800 font-semibold text-lg mb-5">Elegí tu favorito:</p>
+        <div class="flex flex-wrap gap-3">
+          {#each sabores as s}
+            <button
+              onclick={abrirWhatsapp}
+              class="product-card flex items-center gap-2 bg-white border-2 border-amber-200 hover:border-amber-500 hover:bg-amber-50 rounded-2xl px-4 py-2.5 shadow-sm text-left transition-all"
+            >
+              <span class="text-xl">{s.emoji}</span>
+              <div>
+                <p class="font-bold text-amber-900 text-sm leading-tight">{s.nombre}</p>
+                <p class="text-xs text-amber-500">$5.000</p>
+              </div>
+            </button>
+          {/each}
+        </div>
+
+        <div class="mt-8">
+          <button
+            onclick={abrirWhatsapp}
+            class="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full text-base shadow-lg transition-all hover:scale-105"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Hacer mi pedido
+          </button>
+        </div>
       </div>
     </div>
   </div>
